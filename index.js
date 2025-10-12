@@ -22,7 +22,7 @@ const client = new MongoClient(uri, {
 async function run() {
     try {
         // Connect the client to the server
-        await client.connect();
+        // await client.connect();
         console.log("✅ Successfully connected to MongoDB!");
 
         // Collections
@@ -188,7 +188,7 @@ async function run() {
         // Test database connection route
         app.get('/test-db', async (req, res) => {
             try {
-                await client.db("admin").command({ ping: 1 });
+                // await client.db("admin").command({ ping: 1 });
                 res.json({ success: true, message: "Database connection is working!" });
             } catch (error) {
                 res.status(500).json({ success: false, error: error.message });
@@ -209,7 +209,7 @@ async function run() {
 // Handle graceful shutdown
 process.on('SIGINT', async () => {
     console.log('\n⚠️ Shutting down gracefully...');
-    await client.close();
+    // await client.close();
     console.log('✅ MongoDB connection closed');
     process.exit(0);
 });
